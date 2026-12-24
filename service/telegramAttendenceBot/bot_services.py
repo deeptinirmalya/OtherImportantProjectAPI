@@ -112,6 +112,18 @@ async def send_options(chat_id: int, text: str):
             ],
             [
                 {
+                    "text": "📱 MOBILE NUMBER",
+                    "callback_data": "MOBILE_NUMBER"
+                }
+            ],
+            [
+                {
+                    "text": "📍 ADDRESS",
+                    "callback_data": "ADDRESS"
+                }
+            ],
+            [
+                {
                     "text": "🔖 ADD EMAIL FOR NOTIFICATIONS",
                     "callback_data": "ADD_EMAIL"
                 }
