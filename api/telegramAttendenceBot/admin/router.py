@@ -218,7 +218,7 @@ async def answer_request(
             )
 
             await bot_services.send_text(user.chat_or_user_id, msg)
-            await util.notify_user(db, user.id, "💥Requested data Result Is Here", msg)
+            await util.notify_user(db, user.id, "💥Requested data Result Is Here", "<h3>Open the <strong>Helping Buddy</strong> bot to see the result</h3>")
 
             return JSONResponse(
                 status_code=200,
@@ -262,7 +262,7 @@ async def answer_request(
 
                 msg += footer1 if user.email is None else footer2
 
-                await bot_services.send_text(user.chat_or_user_id, msg)
+                await bot_services.send_text(user.chat_or_user_id, "<h3>Open the <strong>Helping Buddy</strong> bot to see the result</h3>")
                 await util.notify_user(db, user.id, "💥Requested data Result Is Here", msg)
                 
                 return JSONResponse(
@@ -305,7 +305,7 @@ async def answer_request(
                 msg += footer1 if user.email is None else footer2
 
                 await bot_services.send_text(user.chat_or_user_id, msg)
-                await util.notify_user(db, user.id, "💥Requested data Result Is Here", msg)
+                await util.notify_user(db, user.id, "💥Requested data Result Is Here", "<h3>Open the <strong>Helping Buddy</strong> bot to see the result</h3>")
 
                 return JSONResponse(
                     status_code=200,
@@ -341,7 +341,7 @@ async def answer_request(
                 msg += footer1 if user.email is None else footer2
 
                 await bot_services.send_text(user.chat_or_user_id, msg)
-                await util.notify_user(db, user.id, "💥Requested data Result Is Here", msg)
+                await util.notify_user(db, user.id, "💥Requested data Result Is Here", "<h3>Open the <strong>Helping Buddy</strong> bot to see the result</h3>")
 
                 return JSONResponse(
                     status_code=200,
@@ -377,7 +377,7 @@ async def answer_request(
                 msg += footer1 if user.email is None else footer2
 
                 await bot_services.send_text(user.chat_or_user_id, msg)
-                await util.notify_user(db, user.id, "💥Requested data Result Is Here", msg)
+                await util.notify_user(db, user.id, "💥Requested data Result Is Here", "<h3>Open the <strong>Helping Buddy</strong> bot to see the result</h3>")
 
                 return JSONResponse(
                     status_code=200,
@@ -399,7 +399,6 @@ async def answer_request(
         db.rollback()
         raise httpe
     except Exception as e:
-        print(f"ERROR: ============= {str(e)}")
         raise HTTPException(status_code=500, detail="Server is unavilable")
     
         # return JSONResponse(
