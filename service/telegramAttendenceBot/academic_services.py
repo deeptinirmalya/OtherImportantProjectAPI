@@ -2,6 +2,8 @@ import math
 import httpx
 from core.config import settings
 from utils import util
+from worker.task import pushbullet_notification
+
 from db.models.telegramAttendenceBot.base import (
     TelegramAttendanceUser,
     Request,
@@ -157,6 +159,7 @@ async def _create_request(db, chat_or_user_id, request_type, requested_value):
         RequestType.MOBILE_NUMBER: "Mobile number",
         RequestType.ADDRESS: "Address",
     }
+    await pushbullet_notification("New request", f"request Type: {labels[request_type].lower()}")
     return {
         "success": True,
         "status_code": 201,
