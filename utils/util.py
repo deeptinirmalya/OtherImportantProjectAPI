@@ -53,14 +53,14 @@ def send_pushbullet(title, message):
     return push
 
 async def notify_user(db, user_id, subject, msg):
-    user_email = db.execute(
-        select(TelegramAttendanceUser.email).where(
-            TelegramAttendanceUser.id == user_id
-        )
-    ).scalar_one_or_none()
+    # user_email = db.execute(
+    #     select(TelegramAttendanceUser.email).where(
+    #         TelegramAttendanceUser.id == user_id
+    #     )
+    # ).scalar_one_or_none()
 
-    if not user_email:
-        return True
+    # if not user_email:
+    #     return True
 
-    await deliver_mail("😇BUDDY", subject, msg, [user_email])
+    # await deliver_mail("😇BUDDY", subject, msg, [user_email])
     return True
