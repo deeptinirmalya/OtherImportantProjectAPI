@@ -4,6 +4,7 @@ from sqlalchemy.orm import Session
 from datetime import timedelta, timezone
 import re
 
+from worker.task import pushbullet_notification
 from core.config import settings
 from service.telegramAttendenceBot import bot_services, academic_services
 from utils import util
@@ -325,6 +326,7 @@ async def bot_webhook(
                         )
                         await bot_services.send_text(chat_id, res["message"])
                         db.commit()
+                        await pushbullet_notification("New request", f"request Type: {request["user_message"]}")
                         return True
                     
                     case "SEMESTER_MARKS":
@@ -335,6 +337,7 @@ async def bot_webhook(
                         )
                         await bot_services.send_text(chat_id, res["message"])
                         db.commit()
+                        await pushbullet_notification("New request", f"request Type: {request["user_message"]}")
                         return True
                     
                     case "MOBILE_NUMBER":
@@ -345,6 +348,7 @@ async def bot_webhook(
                         )
                         await bot_services.send_text(chat_id, res["message"])
                         db.commit()
+                        await pushbullet_notification("New request", f"request Type: {request["user_message"]}")
                         return True
                     
                     case "ADDRESS":
@@ -355,6 +359,7 @@ async def bot_webhook(
                         )
                         await bot_services.send_text(chat_id, res["message"])
                         db.commit()
+                        await pushbullet_notification("New request", f"request Type: {request["user_message"]}")
                         return True
                     
                     case "ADD_EMAIL":
