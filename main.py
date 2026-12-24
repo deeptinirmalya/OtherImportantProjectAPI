@@ -15,7 +15,7 @@ from core.config import settings
 from sqlalchemy.orm import Session
 from sqlalchemy import text
 # from db.session import get_db
-from worker.task import delever_mail
+from worker.task import deliver_mail
 # from faker import Faker
 import random
 
