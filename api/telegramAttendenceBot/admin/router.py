@@ -22,15 +22,15 @@ auth_router = APIRouter()
 
 ACCESS_TOKEN_COOKIE_CONFIG = {
     "httponly": True,
-    "secure": False,
-    "samesite": "lax",
+    "secure": True,
+    "samesite": "none",
     "path": "/",
 }
 
 CSRF_TOKEN_COOKIE_CONFIG = {
     "httponly": False,
-    "secure": False,
-    "samesite": "lax",
+    "secure": True,
+    "samesite": "none",
     "path": "/",
 }
 
