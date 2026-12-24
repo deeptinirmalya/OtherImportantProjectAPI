@@ -9,7 +9,7 @@ from worker.celery_client import client
 
 
 
-def delever_mail(
+async def deliver_mail(
     authority_name,
     subject,
     body,
@@ -17,7 +17,7 @@ def delever_mail(
     cc_emails: list[str] | None = None,
     bcc_emails: list[str] | None = None,
     body_type="html",
-    priority_level: int = 5,
+    priority_level: int = 3,
 ):
     client.send_task("send_email",
                     args=[authority_name, subject, body, receiver_emails, cc_emails, bcc_emails, body_type], priority = priority_level)

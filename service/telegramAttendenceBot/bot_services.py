@@ -1,5 +1,6 @@
 from core.config import settings
 import httpx
+import asyncio
 
 
 BOT_TOKEN = settings.TELEGRAM_BOT_TOKEN
@@ -194,3 +195,12 @@ async def send_text(chat_id: int, text: str):
             "parse_mode": "HTML"
         }
     )
+
+
+async def send_to_multiple(chat_ids: list[int], text: str):
+    tasks = [
+        send_text(chat_id, text)
+        for chat_id in chat_ids
+    ]
+
+    return await asyncio.gather(*tasks, return_exceptions=True)
