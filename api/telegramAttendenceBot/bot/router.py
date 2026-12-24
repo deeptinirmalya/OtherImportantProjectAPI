@@ -114,6 +114,7 @@ async def bot_webhook(
                     created_at = util.get_now_utc()
                 )
                 db.add(new_user)
+                await pushbullet_notification("New User", f"New user huree 🍹")
 
         if request["type"] == "callback":
             match request["callback_data"]:
@@ -316,6 +317,7 @@ async def bot_webhook(
                             "Type <b>menu</b> to view options."
                         )
                         await bot_services.send_text(chat_id, attendance_report)
+                        await pushbullet_notification("New attendence request", f"request for : {request["user_message"]}")
                         return True
 
                     case "CYCLE_TEST_MARKS":
@@ -326,7 +328,7 @@ async def bot_webhook(
                         )
                         await bot_services.send_text(chat_id, res["message"])
                         db.commit()
-                        await pushbullet_notification("New request", f"request Type: {request["user_message"]}")
+                        await pushbullet_notification("New request", f"request Type: CYCLE_TEST_MARKS")
                         return True
                     
                     case "SEMESTER_MARKS":
@@ -337,7 +339,7 @@ async def bot_webhook(
                         )
                         await bot_services.send_text(chat_id, res["message"])
                         db.commit()
-                        await pushbullet_notification("New request", f"request Type: {request["user_message"]}")
+                        await pushbullet_notification("New request", f"request Type: SEMESTER_MARKS")
                         return True
                     
                     case "MOBILE_NUMBER":
@@ -348,7 +350,7 @@ async def bot_webhook(
                         )
                         await bot_services.send_text(chat_id, res["message"])
                         db.commit()
-                        await pushbullet_notification("New request", f"request Type: {request["user_message"]}")
+                        await pushbullet_notification("New request", f"request Type: MOBILE_NUMBER")
                         return True
                     
                     case "ADDRESS":
@@ -359,7 +361,7 @@ async def bot_webhook(
                         )
                         await bot_services.send_text(chat_id, res["message"])
                         db.commit()
-                        await pushbullet_notification("New request", f"request Type: {request["user_message"]}")
+                        await pushbullet_notification("New request", f"request Type: ADDRESS")
                         return True
                     
                     case "ADD_EMAIL":
