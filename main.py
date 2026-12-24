@@ -30,7 +30,7 @@ import random
 app = FastAPI(
     title="other API",
     version="0.2.0",
-    docs_url="/docs" if settings.PYTHON_ENV == "production" else None,
+    docs_url=None if settings.PYTHON_ENV == "production" else "/docs",
     redoc_url=None,
 )
 
@@ -104,43 +104,6 @@ async def add_security_headers(request: Request, call_next):
 
 app.include_router(api_router, prefix="/api")
 
-
-
-
-    
-
-
-# @app.api_route("/", methods=["GET", "HEAD"])
-# async def root(key: str, db: Session = Depends(get_db)):
-#     try:
-#         if key != settings.API_ACCESS_KEY:
-#             raise HTTPException(status_code=401, detail="Invalid key")
-
-#         db.execute(text("SELECT 1"))
-
-#         return {"status": "ok"}
-
-#     except HTTPException as http:
-#         raise http
-#     except Exception as e:
-#         print(f"\nERROR:- {str(e)}\n")
-#         raise HTTPException(status_code=500, detail="Internal Server Error")
-
-@app.api_route("/{key}", methods=["GET", "HEAD"])
-async def root(key: str):
-    try:
-        if key != settings.API_ACCESS_KEY:
-            raise HTTPException(status_code=401, detail="Invalid key")
-
-        return {"status": "ok"}
-
-    except HTTPException as http:
-        raise http
-    except Exception as e:
-        print(f"\nERROR:- {str(e)}\n")
-        raise HTTPException(status_code=500, detail="Internal Server Error")
-
-
 # from db.session import test_telegramAttendenceBot_db_connection
 # @app.get("/test-db")
 # async def test_db():
@@ -153,10 +116,25 @@ async def bot_secret():
     await bot_services.telegram_request(
             "setWebhook",
             {
-                "url": "https://new-domain.com/api/telegram-attendence-bot/bot/webhook",
+                "url": "https://otherimportantprojectapi.onrender.com/api/telegram-attendence-bot/bot/webhook",
                 "secret_token": settings.TELEGRAM_WEBHOOK_SECRET,
                 "allowed_updates": ["message", "callback_query"]
             }
         )
-    return True
+
+
+
+@app.api_route("/health/{key}", methods=["GET", "HEAD"])
+async def root(key: str):
+    try:
+        if key != settings.API_ACCESS_KEY:
+            raise HTTPException(status_code=401, detail="Invalid key")
+
+        return {"status": "ok"}
+
+    except HTTPException as http:
+        raise http
+    except Exception as e:
+        print(f"\nERROR:- {str(e)}\n")
+        raise HTTPException(status_code=500, detail="Internal Server Error")
 

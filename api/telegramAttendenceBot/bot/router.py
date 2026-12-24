@@ -95,8 +95,8 @@ def is_user_present(db: Session, user_id: int) -> bool:
     return user is not None
 
 
-@bot_router.post("/webhook/{key:str}")
-async def bot_webhook(key:str,
+@bot_router.post("/webhook")
+async def bot_webhook(
                     requests: Request,
                     db: Session = Depends(get_telegramAttendenceBot_db),
                     secret_token: str | None = Header(
@@ -106,9 +106,6 @@ async def bot_webhook(key:str,
     try:
         if secret_token != settings.TELEGRAM_WEBHOOK_SECRET:
             raise HTTPException(status_code=403, detail="Forbidden")
-        
-        if key != settings.MASTER_API_KEY:
-            raise HTTPException(status_code=401, detail="Unauthorized")
         
         data = await requests.json()
 

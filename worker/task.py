@@ -4,7 +4,7 @@ from worker.celery_client import client
 
 
 
-print("hello")
+# print("hello")
 
 
 

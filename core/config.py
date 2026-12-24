@@ -27,7 +27,7 @@ class Settings(BaseSettings):
 
 
     CELERY_WORKER_BROKER_URL: str = os.getenv("CELERY_WORKER_BROKER_URL")
-    
+
     API_ACCESS_KEY: str = os.getenv("API_ACCESS_KEY")
 
     PYTHON_ENV: str = os.getenv("PYTHON_ENV", "production")
@@ -42,6 +42,7 @@ class Settings(BaseSettings):
 
 
     MASTER_API_KEY: str = os.getenv("MASTER_API_KEY")
+    
     TELEGRAM_WEBHOOK_SECRET: str = os.getenv("TELEGRAM_WEBHOOK_SECRET")
 
 
