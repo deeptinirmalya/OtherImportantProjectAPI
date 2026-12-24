@@ -110,17 +110,6 @@ app.include_router(api_router, prefix="/api")
 #     test_telegramAttendenceBot_db_connection()
 #     return True
 
-from service.telegramAttendenceBot import bot_services
-@app.get("/bot_secret")
-async def bot_secret():
-    await bot_services.telegram_request(
-            "setWebhook",
-            {
-                "url": "https://otherimportantprojectapi.onrender.com/api/telegram-attendence-bot/bot/webhook",
-                "secret_token": settings.TELEGRAM_WEBHOOK_SECRET,
-                "allowed_updates": ["message", "callback_query"]
-            }
-        )
 
 
 
