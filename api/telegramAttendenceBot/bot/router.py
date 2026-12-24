@@ -18,8 +18,8 @@ bot_router = APIRouter()
 BOT_TOKEN = settings.TELEGRAM_BOT_TOKEN
 TELEGRAM_API = f"https://api.telegram.org/bot{BOT_TOKEN}"
 
-MIN_LENGTH = 23
-MAX_LENGTH = 25
+MIN_LENGTH = 22
+MAX_LENGTH = 26
 MAX_NUMBER = 1000
 
 def validate_roll_number(value):
