@@ -2,6 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException, Request, Header
 from fastapi.responses import JSONResponse
 from sqlalchemy.orm import Session
 from datetime import timedelta, timezone
+import re
 
 from core.config import settings
 from service.telegramAttendenceBot import bot_services, academic_services
@@ -18,20 +19,11 @@ bot_router = APIRouter()
 BOT_TOKEN = settings.TELEGRAM_BOT_TOKEN
 TELEGRAM_API = f"https://api.telegram.org/bot{BOT_TOKEN}"
 
-MIN_LENGTH = 22
-MAX_LENGTH = 26
-MAX_NUMBER = 1000
-
 def validate_roll_number(value):
-    if not MIN_LENGTH <= len(value) <= MAX_LENGTH:
+    if not isinstance(value, str):
         return False
-
-    numbers = re.findall(r'\d+', value)
-
-    if not re.fullmatch(r'[a-zA-Z0-9]+', value):
-        return False
-
-    return all(int(num) < MAX_NUMBER for num in numbers)
+    value = value.strip()
+    return re.fullmatch(r"[0-9]{2}[A-Za-z]+[0-9]{3}", value) is not None
 
 async def send_question(chat_id: int, option: str, question: str):
 
@@ -50,10 +42,6 @@ async def send_question(chat_id: int, option: str, question: str):
             }
         }
     )
-
-
-
-import re
 
 def extract_option(message: dict):
 
