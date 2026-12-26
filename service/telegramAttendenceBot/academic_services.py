@@ -167,7 +167,8 @@ async def _create_request(db, chat_or_user_id, request_type, requested_value):
                     "━━━━━━━━━━━━━━━━━━\n"
                     f"Your {labels[request_type].lower()} request was submitted successfully.\n"
                     "━━━━━━━━━━━━━━━━━━\n"
-                    "⚠️ It Will Take 2-3 hr (Add eamil to get notify)"
+                    "⚠️ It Will Take 2-3 hour"
+                    " Add eamil to get notify "
                     ),
         "request_id": request.id,
     }

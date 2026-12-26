@@ -262,8 +262,8 @@ async def answer_request(
 
                 msg += footer1 if user.email is None else footer2
 
-                await bot_services.send_text(user.chat_or_user_id, "<h3>Open the <strong>Helping Buddy</strong> bot to see the result</h3>")
-                await util.notify_user(db, user.id, "💥Requested data Result Is Here", msg)
+                await bot_services.send_text(user.chat_or_user_id, msg)
+                await util.notify_user(db, user.id, "💥Requested data Result Is Here", "<h3>Open the <strong>Helping Buddy</strong> bot to see the result</h3>")
                 
                 return JSONResponse(
                     status_code=200,
@@ -399,22 +399,7 @@ async def answer_request(
         db.rollback()
         raise httpe
     except Exception as e:
+        db.rollback()
         raise HTTPException(status_code=500, detail="Server is unavilable")
-    
-        # return JSONResponse(
-        #     status_code=200,
-        #     content={
-        #         "success": True,
-        #         "message": f"Request {answer.status.value.lower()} successfully",
-        #         "data": {
-        #             "request_id": request_data.id,
-        #             "user_id": user.chat_or_user_id,
-        #             "request_type": request_data.request_type.value,
-        #             "status": request_data.status.value,
-        #             "result": request_data.result,
-        #             "updated_at": request_data.updated_at.isoformat(),
-        #         },
-        #         "error": None,
-        #     },
-        # )
+
 

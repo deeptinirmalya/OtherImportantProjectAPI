@@ -14,19 +14,9 @@ from api.api import api_router
 from core.config import settings
 from sqlalchemy.orm import Session
 from sqlalchemy import text
-# from db.session import get_db
 from worker.task import deliver_mail
-# from faker import Faker
 import random
 
-
-
-# app = FastAPI(
-#     title="master API",
-#     version="0.1.0",
-#     docs_url="/docs",
-#     redoc_url="/redoc",
-# )
 app = FastAPI(
     title="other API",
     version="0.2.0",
@@ -55,7 +45,7 @@ app.add_middleware(
     allow_headers=["Authorization", "Content-Type", "X-Requested-With", "X-CSRF-Token", "Accept", "X-API-Key"],
 )
 
-# 🛡️ Global Exception Handler (Standardized Responses)
+
 @app.exception_handler(HTTPException)
 async def http_exception_handler(request: Request, exc: HTTPException):
     return JSONResponse(
@@ -83,7 +73,7 @@ async def validation_exception_handler(request: Request, exc: RequestValidationE
     )
 
 
-# Security Headers Middleware
+
 @app.middleware("http")
 async def add_security_headers(request: Request, call_next):
     response = await call_next(request)
